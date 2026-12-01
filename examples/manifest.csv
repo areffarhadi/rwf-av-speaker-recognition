@@ -1,0 +1,4 @@
+utt,speaker,video,audio,body_video,session
+spk001/clip_a,spk001,videos/spk001/clip_a.mp4,,,s1
+spk001/clip_b,spk001,videos/spk001/clip_b.mp4,audio/spk001/clip_b.wav,,s2
+spk002/clip_c,spk002,videos/spk002/clip_c.mp4,,crops/spk002/clip_c_body.mp4,s1

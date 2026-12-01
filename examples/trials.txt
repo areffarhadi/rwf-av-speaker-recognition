@@ -1,0 +1,2 @@
+1 spk001/clip_a spk001/clip_b
+0 spk001/clip_a spk002/clip_c

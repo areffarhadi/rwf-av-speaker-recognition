@@ -1,0 +1,27 @@
+# Python 3.11, Linux, CUDA 12.x. ffmpeg and ffprobe must be on the PATH.
+torch==2.5.1
+torchvision==0.20.1
+torchaudio==2.5.1
+numpy==1.26.4
+scipy==1.13.1
+scikit-learn==1.5.2
+scikit-image==0.22.0
+numba==0.60.0
+pillow==11.2.1
+opencv-python-headless==4.11.0.86
+av==14.2.0
+soundfile==0.13.1
+safetensors==0.5.3
+transformers==4.42.3
+timm==0.9.7
+omegaconf==2.3.0
+pandas==2.2.3
+tqdm
+termcolor
+# dependencies of ultralytics, which is installed without its own requirements (see README)
+pyyaml
+requests
+psutil
+py-cpuinfo
+matplotlib
+seaborn

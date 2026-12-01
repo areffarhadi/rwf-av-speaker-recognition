@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+venv/
+.venv/
+weights/
+*.safetensors
+*.pt
+*.pth
+*.npz
+*.npy
+out*/
+work*/
+*.log
