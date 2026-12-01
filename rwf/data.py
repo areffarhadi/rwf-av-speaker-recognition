@@ -1,9 +1,9 @@
 """Reading manifests, trial lists and embedding folders.
 
 manifest.csv   utt,speaker,video[,audio,face_video,face_image,body_video,session,split]
-trials.txt     label enroll_utt test_utt      (1 = same speaker, 0 = different speakers)
+trials.txt     label enroll_utt test_utt      (1 = same speaker, 0 = different speakers), plain text or .gz
 embeddings     <emb>/{face,voice,gesture}/<utt>.npy and <emb>/quality/<utt>.json, as written by inference/extract.py"""
-import csv, json, os, sys
+import csv, gzip, json, os, sys
 import numpy as np
 from .fusion import DIM, MODS
 
@@ -22,7 +22,7 @@ def read_trials(path, known):
     """-> labels (n,), enroll ids, test ids. A file extension that is not part of the manifest id is dropped."""
     nm = lambda u: u if u in known else next((u[:-len(e)] for e in EXT if u.endswith(e)), u)
     L, E, T = [], [], []
-    for k, line in enumerate(open(path)):
+    for k, line in enumerate(gzip.open(path, "rt") if path.endswith(".gz") else open(path)):
         x = line.split()
         if not x:
             continue

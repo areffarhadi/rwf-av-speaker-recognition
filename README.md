@@ -82,6 +82,15 @@ from a paired two-way speaker bootstrap (10,000 draws in `score_all.py`, `--boot
 `score_all.py --groups` adds the ablations, AS-norm, NLR and the re-implemented published methods (`rwf/extra.py`). They need additional model files
 in `weights/extra`, which the training scripts of this repository do not create.
 
+## Trial lists
+
+`trials/` contains the verification lists of the article: CANDOR (standard, expanded, hard-impostor, dev-fit, dev-select), AVA-AVD,
+CREMA-D and VoxCeleb1-O. See `trials/README.md`.
+
+```bash
+python inference/score.py --manifest crema.csv --emb crema_emb --trials trials/crema_d/test.txt.gz --out out/crema --name CREMA-D
+```
+
 ## Training: verification
 
 ```bash
@@ -126,6 +135,7 @@ training/         verification: split, backbones, fusion
 identification/   identification: training and evaluation
 scripts/          encoder conversion, MUSAN download
 examples/         manifest and trial list
+trials/           trial lists of the article
 ```
 
 ## Third-party code

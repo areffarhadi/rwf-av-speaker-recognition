@@ -24,11 +24,23 @@ JOINT = [("face_voice_embedding", (0, 1)), ("face_gesture_embedding", (0, 2)), (
 EXPERT_MODS = [(0,), (1,), (2,), (0,), (1,), (2,)] + [m for _, m in JOINT]
 
 
+def is_speaker_head(k):
+    """Weights with one row per training speaker. Scoring does not use them, so released model files leave them out."""
+    return "_classifier." in k and (not k.startswith("fusion_classifier.") or k.startswith("fusion_classifier.8."))
+
+
+def load_weights(m, sd):
+    miss, extra = m.load_state_dict(sd, strict=False)
+    miss = [k for k in miss if not is_speaker_head(k)]
+    if miss or extra:
+        raise RuntimeError("weights do not fit the model: missing %s, unexpected %s" % (miss[:5], extra[:5]))
+    return m.eval()
+
+
 def load_backbone(path):
     sd = load_file(path)
-    m = TrimodalSpeakerClassifier(sd["face_classifier.weight"].shape[0], gesture_input_dim=768, gesture_embed_dim=128)
-    m.load_state_dict(sd, strict=True)
-    return m.eval()
+    n = sd["face_classifier.weight"].shape[0] if "face_classifier.weight" in sd else 1
+    return load_weights(TrimodalSpeakerClassifier(n, gesture_input_dim=768, gesture_embed_dim=128), sd)
 
 
 def load_bimodal(name, path=None):
@@ -36,9 +48,8 @@ def load_bimodal(name, path=None):
     from . import bimodal_fv, bimodal_gf, bimodal_gv
     mod = {"fv": bimodal_fv, "gf": bimodal_gf, "gv": bimodal_gv}[name]
     sd = load_file(path or os.path.join(W, "bimodal_%s.safetensors" % name))
-    m = mod.BimodalSpeakerClassifier(sd["embed_classifier.weight"].shape[0], **BIMODAL_KW[name])
-    m.load_state_dict(sd, strict=True)
-    return m.eval()
+    n = sd["embed_classifier.weight"].shape[0] if "embed_classifier.weight" in sd else 1
+    return load_weights(mod.BimodalSpeakerClassifier(n, **BIMODAL_KW[name]), sd)
 
 
 BIMODAL_KW = {"fv": {}, "gf": dict(gesture_input_dim=768, gesture_embed_dim=256, face_dim=512), "gv": dict(gesture_input_dim=768, gesture_embed_dim=256)}
